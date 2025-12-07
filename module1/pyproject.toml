@@ -1,0 +1,10 @@
+[project]
+name = "module1"
+version = "0.1.0"
+requires-python = ">=3.8"
+dependencies = [
+    "lib1",
+]
+
+[tool.uv.sources]
+lib1 = { workspace = true }

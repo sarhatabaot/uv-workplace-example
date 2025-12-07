@@ -1,0 +1,43 @@
+version = 1
+revision = 3
+requires-python = ">=3.8"
+
+[manifest]
+members = [
+    "lib1",
+    "module1",
+    "module2",
+    "my-workspace",
+]
+
+[[package]]
+name = "lib1"
+version = "0.1.0"
+source = { editable = "lib1" }
+
+[[package]]
+name = "module1"
+version = "0.1.0"
+source = { virtual = "module1" }
+dependencies = [
+    { name = "lib1" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "lib1", editable = "lib1" }]
+
+[[package]]
+name = "module2"
+version = "0.1.0"
+source = { virtual = "module2" }
+dependencies = [
+    { name = "lib1" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "lib1", editable = "lib1" }]
+
+[[package]]
+name = "my-workspace"
+version = "0.1.0"
+source = { virtual = "." }

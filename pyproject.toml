@@ -1,0 +1,7 @@
+[project]
+name = "my-workspace"
+version = "0.1.0"
+requires-python = ">=3.8"
+
+[tool.uv.workspace]
+members = ["lib1", "module1", "module2"]
